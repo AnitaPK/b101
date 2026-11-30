@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import firstImg from '../assets/firstPage.jpeg'
 import { Link } from 'react-router-dom'
+import { ToastContainer, toast } from 'react-toastify/unstyled'
+
 
 const Register = () => {
     const [name, setName] = useState()
@@ -8,6 +10,10 @@ const Register = () => {
     const [password, setPassword] = useState()
     function handleRegister(event){
         event.preventDefault()
+        if(!name || !email || !password){
+            
+            toast.error("Please fill name, email, password")
+        }
         console.log(name)
         const payload = {
             name:name,
@@ -18,6 +24,7 @@ const Register = () => {
         localStorage.setItem('ecomUser', JSON.stringify(payload))
     }
     return (
+        <>
         <div className='container p-5 mt-5'  style={{height:"90vh",backgroundColor:"#fff4f4"}}>
             <div className="row">
                 <div className="col">
@@ -30,6 +37,7 @@ const Register = () => {
                             <input type="text" className="form-control" 
                             id="floatingInput1" placeholder="enter your name" 
                             onChange={(e)=>setName(e.target.value)}
+                            // required
                             />
                             <label htmlFor="floatingInput1">Your Name</label>
                         </div>
@@ -56,6 +64,20 @@ const Register = () => {
 
             </div>
         </div>
+         <ToastContainer 
+position="bottom-right"
+autoClose={5000}
+hideProgressBar={false}
+newestOnTop={false}
+closeOnClick={false}
+rtl={false}
+pauseOnFocusLoss
+draggable
+pauseOnHover
+theme="light"
+// transition={Bounce}
+/>
+        </>
     )
 }
 

@@ -4,12 +4,15 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import ProductsList from '../components/ProductsList'
 
-const Dashborad = () => {
+const Dashborad = ({loggedUser, setLoggedUser}) => {
   const [products, setProducts] = useState([])
+  const [categories, setCategories] = useState([])
 
   async function fetchData(){
     const data = await getProducts()
     setProducts(data)
+    const cats = [...new Set(data.map((p)=> p.category))]
+    setCategories(cats)
   }
 
   useEffect(()=>{
@@ -18,9 +21,9 @@ const Dashborad = () => {
 console.log(products)
   return (
     <>
-    <Navbar />
+    <Navbar loggedUser={loggedUser} setLoggedUser={setLoggedUser} />
 
-    <ProductsList  products={products} />
+    <ProductsList  products={products} categories={categories}/>
 
     <Footer />
 </>

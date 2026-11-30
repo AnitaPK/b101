@@ -1,14 +1,16 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import firstImg from '../assets/firstPage.jpeg'
 import { Link, useNavigate } from 'react-router-dom'
-import { ToastContainer, toast } from 'react-toastify'
+import { ToastContainer, toast } from 'react-toastify/unstyled'
 
 
-const Login = () => {
+const Login = ({setLoggedUser}) => {
     const [email, setEmail] = useState()
     const [password, setPassword] = useState()
     const [regUser, setRegUser] = useState()
     const navigate = useNavigate()
+    const inputRef = useRef()
+   
 
     function fetchUsers(){
        const regUser1 = JSON.parse(localStorage.getItem('ecomUser'))
@@ -22,6 +24,7 @@ const Login = () => {
         if(email == regUser.email){
             if(password == regUser.password){
                 // alert("login")
+                setLoggedUser(regUser)
                 navigate('/dashboard')
             }else{
                 toast.error("Password wrong")
@@ -35,7 +38,9 @@ const Login = () => {
         fetchUsers()
     },[])
 
-
+useEffect(()=>{
+        inputRef.current.focus()
+},[])
 
   return (
     <div className='container p-5 mt-5'  style={{height:"90vh",backgroundColor:"#fff4f4"}}>
@@ -50,6 +55,7 @@ const Login = () => {
                             <input type="email" className="form-control" 
                             id="floatingInput" placeholder="name@example.com" 
                             onChange={(e)=>setEmail(e.target.value)}
+                            ref={inputRef}
                             />
                             <label htmlFor="floatingInput">Email address</label>
                         </div>
