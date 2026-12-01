@@ -1,0 +1,13 @@
+.lightTheme{
+    height: 90vh;
+    color: black;
+    background-color: whitesmoke;
+}
+.darkTheme{
+    height: 90vh;
+    color: white;
+    background-color: black;
+}
+.footer{
+    padding: 30px;
+}
