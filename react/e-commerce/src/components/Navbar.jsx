@@ -12,7 +12,7 @@ import {
 // import { FaSun } from "react-icons/fa6";
 import { ThemeContext } from '../themeContext/ThemeProvider'
 
-const Navbar = ({loggedUser, setLoggedUser}) => {
+const Navbar = ({loggedUser, setLoggedUser, cartLength}) => {
     const {theme, toggleTheme} = useContext(ThemeContext)
   function handleLogout(){
     setLoggedUser(null)
@@ -65,7 +65,7 @@ const Navbar = ({loggedUser, setLoggedUser}) => {
                             <FaShoppingCart className="me-2" />
                             Cart
                             <span className="badge bg-warning text-dark ms-2">
-                                0
+                                {cartLength}
                             </span>
                         </Link>
 

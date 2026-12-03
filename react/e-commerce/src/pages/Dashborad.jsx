@@ -4,7 +4,7 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import ProductsList from '../components/ProductsList'
 
-const Dashborad = ({loggedUser, setLoggedUser}) => {
+const Dashborad = ({loggedUser, setLoggedUser, dispatch, cartLength}) => {
   const [products, setProducts] = useState([])
   const [categories, setCategories] = useState([])
 
@@ -21,9 +21,9 @@ const Dashborad = ({loggedUser, setLoggedUser}) => {
 console.log(products)
   return (
     <>
-    <Navbar loggedUser={loggedUser} setLoggedUser={setLoggedUser} />
+    <Navbar loggedUser={loggedUser} setLoggedUser={setLoggedUser} cartLength={cartLength}/>
 
-    <ProductsList  products={products} categories={categories}/>
+    <ProductsList  products={products} categories={categories} dispatch={dispatch}/>
 
     <Footer />
 </>

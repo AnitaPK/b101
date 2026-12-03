@@ -9,7 +9,7 @@ import {
 } from 'react-icons/fa'
 import { ThemeContext } from '../themeContext/ThemeProvider'
 
-const ProductsList = ({ products, categories }) => {
+const ProductsList = ({ products, categories, dispatch }) => {
     console.log(products)
     const [searchInput, setSearchInput] = useState('')
     const [searchCats, setSearchCats] = useState('')
@@ -252,6 +252,7 @@ const ProductsList = ({ products, categories }) => {
                                     <Product
                                         key={prod.id}
                                         product={prod}
+                                        dispatch={dispatch}
                                     />
                                 ))
 

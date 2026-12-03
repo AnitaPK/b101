@@ -1,9 +1,10 @@
-import React, { useContext } from 'react'
+import React, { useContext, useReducer } from 'react'
 import { Link } from 'react-router-dom'
 import { ThemeContext } from '../themeContext/ThemeProvider'
+import cartReducer, { initialState } from '../cartReducer/cartReducer'
 
-const Product = ({ product }) => {
-    console.log(product)
+const Product = ({ product , dispatch}) => {
+    // console.log(product)
     const {theme} = useContext(ThemeContext)
     return (
         <div className="col-12 col-md-6 col-lg-3">
@@ -19,7 +20,13 @@ const Product = ({ product }) => {
                             Price : &#8377; {product.price}
                         </p>
                         <Link to={`/dashboard/product-details/${product.id}`} className="btn btn-primary me-2">Read More</Link>
-                        <button className='btn btn-success'>Add To Cart</button>
+                        <button className='btn btn-success' 
+                        onClick={()=>dispatch({type:"ADD_TO_CART",payload:{
+                            prodId:product.id,
+                            prodTitle:product.title,
+                            prodPrice:product.price
+                        }})}
+                        >Add To Cart</button>
                     </div>
             </div>
         </div>
