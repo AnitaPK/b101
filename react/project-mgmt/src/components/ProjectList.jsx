@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react'
-import { getProjects } from '../API/projectApi'
+import { getProjects, deleteProject, updateStatus } from '../API/projectApi'
 import { TbStatusChange } from "react-icons/tb";
 import { FaEdit } from "react-icons/fa";
 import { MdDelete } from "react-icons/md";
+import { Link, useNavigate } from 'react-router-dom';
+import StatusModal from './StatusModal';
 
 
 const ProjectList = () => {
@@ -21,6 +23,14 @@ const ProjectList = () => {
     const [currentPage, setCurrentPage] = useState(1)
     const projectsPerPage = 10
 
+    //for navigation 
+    const navigate = useNavigate()
+    const handleNewProjectNavigate = () => {
+        navigate('/project', {
+            state: uniqueDept
+        })
+    }
+
 // Fetch all projects
     async function fetchData() {
         try {
@@ -33,6 +43,53 @@ const ProjectList = () => {
             console.log(error)
         }
     }
+
+// delete project 
+
+async function handleDelete(ID){
+    console.log(ID)
+    const res = await deleteProject(ID)
+    if(res){
+    alert("Project deleted successfully")
+    }else{
+        alert("Error while deleting....")
+    }
+    fetchData()
+}
+
+// status update 
+
+  const [showModal, setShowModal] = useState(false)
+    const [projectID, setProjectID] = useState(null)
+
+// Open modal
+    const updateStatusOnList = (id) => {
+        setProjectID(id)
+        setShowModal(true)
+    }
+
+     // Close modal
+    const closeModal = () => {
+        setShowModal(false)
+        setProjectID(null)
+    }
+
+        // Save updated status
+    const saveStatus = async (status) => {
+        try {
+            console.log("Project ID:", projectID)
+            console.log("New Status:", status)
+
+            // Call your API here
+            await updateStatus(projectID, status)
+
+            closeModal()
+
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
      // STEP 1: Search Filter
     let filteredProjects = projects.filter((p) => {
         return (
@@ -74,6 +131,8 @@ const ProjectList = () => {
         endIndex
     )
 
+
+
         // Reset page when filters change
     function handleSearch(value) {
         setSearch(value)
@@ -106,11 +165,11 @@ const ProjectList = () => {
            <div className="d-flex justify-content-between mb-3">
                 <h3>Project List</h3>
 
-                <button className="btn btn-primary">
+                <button onClick={handleNewProjectNavigate} className="btn btn-primary">
                     Add New Project
                 </button>
             </div>
- {/* SEARCH AND FILTERS */}
+            {/* SEARCH AND FILTERS */}
             <div className="row mb-3">
 
                 {/* Search */}
@@ -221,20 +280,34 @@ const ProjectList = () => {
                 <td>{proj.EndDate}</td>
                 <td>{proj.priority}</td>
                 <td>{proj.status}</td>
-                <td>
-                    <button className='btn btn-primary me-2' title='update Status'>
+                <td><>
+                    <button className='btn btn-primary me-2' title='update Status'
+                    onClick={()=>updateStatusOnList(proj.ID)}
+                    >
                         <TbStatusChange />
+
                     </button>
+                                            {/* Status Modal */}
+            <StatusModal
+                show={showModal}
+                closeModal={closeModal}
+                saveStatus={saveStatus}
+            />
+                    </>
                      <button className='btn btn-success me-2' title='Edit Status'>
                         <FaEdit />
                     </button>
-                    <button className='btn btn-danger' title='Edit Status'>
+                    <button className='btn btn-danger' title='Edit Status'
+                    onClick={()=>handleDelete(proj.id)}
+                    >
                         <MdDelete />
                     </button>
                 </td>
             </tr>
         ))}
   </tbody>
+
+            
 </table>
 
  <div className="d-flex justify-content-between align-items-center">

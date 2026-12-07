@@ -9,7 +9,36 @@ export async function getProjects(){
     }
 } 
 
+export async function createNewProject(data){
+    const dataWithId = {...data, id:Date.now()}
+    const res = await axiosInstance.post("/projects", dataWithId)
 
+    
+    if (res) {
+        return res.data
+    } else {
+       console.log("Error while api fetch") 
+    }
+
+}
+export async function deleteProject(ID){
+    const res = await axiosInstance.delete(`/projects/${ID}`)
+
+    if(res){
+        return res.data 
+    }else{
+        console.log("Error while api fetch")
+    }
+}
+
+export async function updateStatus(ID, data){
+    const res = await axiosInstance.put(`/projects/${ID}`, data)
+    if(res){
+        return res.data 
+    }else{
+        console.log("Error while api fetch")
+    }
+}
 
 
 
