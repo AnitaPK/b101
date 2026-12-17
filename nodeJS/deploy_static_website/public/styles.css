@@ -1,0 +1,255 @@
+:root{
+    --infoColor : #0dcaf0;
+    --grayColor : #9a9a9a;
+}
+*{
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important;
+}
+i{
+    font-family: "Font Awesome 6 Free" !important;
+}
+.customNavLink{
+    background-color: white;
+    border: 0;
+}
+.customNavLink:hover{
+    color: var(--infoColor);
+}
+.customInfoBTN{
+    background-color: var(--infoColor) !important;
+    border: 0 !important;
+}
+.customInfoBTN:hover{
+    background-color: black !important;
+}
+.iconsNavbar i{
+    font-family: "Font Awesome 6 Free" !important;
+    font-size: 20px;
+}
+.customNotifyCount{
+    font-size: 10px!important;
+}
+
+.customImgCarousel{
+    width: 100%;
+    height: 700px;
+}
+
+
+
+
+
+.customForCustomer{}
+.boxDetails{
+    display: flex;
+}
+.customCareIcon i{
+    font-size: 40px;
+    padding-right: 5px;
+}
+.customCareContent p{
+    font-size: 15px;
+    color: var(--grayColor);
+}
+.customTwoImgSection {}
+.Airplane{
+    background-color: rgb(255, 187, 187);
+    display: flex;
+    overflow: hidden;
+
+}
+.animationForText{}
+.animationForImg{
+
+}
+.animationForImg img{
+ mix-blend-mode:multiply;
+ /* background-color: transparent; */
+width: 250px;
+height: 250px;
+}
+.animal{
+    background-color: rgb(203, 236, 254);
+    display: flex;
+    overflow: hidden;
+
+}
+.animationForText h3{
+    width: 60%;
+    font-size: 40px;
+    font-weight: 700;
+}
+.animationForText{
+    transition: transform 2s;
+    padding: 30px 15px;
+}
+.Airplane:hover .animationForText, .animal:hover .animationForText{
+   transform: translateY(-10px); 
+}
+.Airplane img, .animal img{
+    transition: transform 2s;
+}
+
+.Airplane:hover img, .animal:hover img{
+    transform: scale(1.3,1.3);
+}
+
+/* card css  */
+.customYellowStar{
+    color: rgb(185, 185, 11);
+}
+.customBTNCard{
+    display: none !important;
+}
+.card:hover{
+    border: 1px solid var(--infoColor) !important;
+
+}
+.customCardProduct{
+    position: relative;
+}
+.customCardProduct:hover .customBTNCard, .customCardProduct:hover .searchIcon{
+    display: block !important;
+}
+.customCardProduct:hover .searchIcon{
+    background-color: var(--infoColor) ;
+    color: white;
+}
+.searchIcon{
+    display: none;
+    position: absolute;
+    left:6rem;
+    top:5rem;
+    background-color: white;
+    border-radius: 50%;
+    font-size: 20px;
+    padding: 14px;
+    
+}
+
+
+
+
+.slider {
+    position: relative;
+    width: 100%;
+    height: 185px;
+
+    border: 1px solid #ddd;
+    border-radius: 6px;
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+}
+
+
+/* Hide radio buttons */
+
+.slider input {
+    display: none;
+}
+
+
+/* Logo container */
+
+.logos {
+    display: flex;
+
+    width: 200%;
+
+    transition: transform 0.5s ease;
+}
+
+
+/* Each logo */
+
+.logo {
+    width: 12.5%;
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.logo img {
+    max-width: 190px;
+    max-height: 80px;
+
+    object-fit: contain;
+}
+
+
+/* Buttons */
+
+.arrow {
+    position: absolute;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    background: white;
+    border: 1px solid #ddd;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 30px;
+    color: #777;
+
+    cursor: pointer;
+
+    z-index: 10;
+
+    user-select: none;
+}
+
+
+/* Left button */
+
+.left {
+    left: 12px;
+}
+
+
+/* Right button */
+
+.right {
+    right: 12px;
+
+    background: #32a9df;
+    color: white;
+    border: none;
+}
+
+
+/* When second radio is selected */
+
+#slide2:checked ~ .logos {
+    transform: translateX(-50%);
+}
+
+
+/* Change left button when slide 2 is active */
+
+#slide2:checked ~ .left {
+    background: #32a9df;
+    color: white;
+    border: none;
+}
+
+
+/* Change right button when slide 2 is active */
+
+#slide2:checked ~ .right {
+    background: white;
+    color: #777;
+    border: 1px solid #ddd;
+}
